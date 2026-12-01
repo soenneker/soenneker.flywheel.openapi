@@ -451,6 +451,58 @@
         }
       }
     },
+    "/flywheel/settings/storage-cleanup": {
+      "get": {
+        "tags": [
+          "Soenneker.Flywheel.OpenApi.Export"
+        ],
+        "operationId": "FlywheelSettings_StorageCleanupAvailable",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FlywheelJobsEndpoints"
+        ],
+        "operationId": "FlywheelSettings_QueueStorageCleanup",
+        "parameters": [
+          {
+            "name": "X-Flywheel-CSRF",
+            "in": "header",
+            "description": "Request token from /flywheel/csrf. Retain the antiforgery cookie as well.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartedJob"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Not Implemented"
+          }
+        }
+      }
+    },
     "/flywheel/jobs/manual": {
       "get": {
         "tags": [
@@ -2701,6 +2753,12 @@
     },
     {
       "name": "FlywheelDefinitionEndpoints"
+    },
+    {
+      "name": "FlywheelJobsEndpoints"
+    },
+    {
+      "name": "Soenneker.Flywheel.OpenApi.Export"
     }
   ]
 }
